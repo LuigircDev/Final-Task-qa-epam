@@ -1,7 +1,6 @@
 package com.saucedemo.tests;
 
 import com.saucedemo.base.BaseTest;
-import com.saucedemo.data.TestDataProvider;
 import com.saucedemo.factory.DriverFactoryProvider.BrowserType;
 import com.saucedemo.pages.DashboardPage;
 import com.saucedemo.pages.LoginPage;
@@ -37,7 +36,7 @@ public class LoginTest extends BaseTest {
      * WHEN: I type credentials into Username and Password fields
      * AND: I clear the inputs
      * AND: I click the Login button
-     * THEN: I should see error message "Username is required"
+     * THEN: I should see error message "Epic sadface: Username and password do not match any user in this service"
      */
     @ParameterizedTest(name = "UC-1: Empty credentials test on {0}")
     @MethodSource("com.saucedemo.data.TestDataProvider#emptyCredentialsProvider")
@@ -45,12 +44,13 @@ public class LoginTest extends BaseTest {
     public void testLoginWithEmptyCredentials(BrowserType browserType,
                                               String username,
                                               String password) {
-        // Setup
+        // Setup - creates driver and adapter
         setUp(browserType);
         logger.info("======= UC-1: Test Login with Empty Credentials =======");
         logger.info("Browser: {}", browserType);
 
-        LoginPage loginPage = new LoginPage(driver);
+        // Page Object receives adapter
+        LoginPage loginPage = new LoginPage(adapter);
 
         // GIVEN: I am on the login page
         loginPage.givenIAmOnLoginPage();
@@ -88,8 +88,6 @@ public class LoginTest extends BaseTest {
      *
      * GIVEN: I am on the login page
      * WHEN: I type credentials in username
-     * AND: I enter password
-     * AND: I clear the Password input
      * AND: I click the Login button
      * THEN: I should see error message "Password is required"
      */
@@ -104,19 +102,14 @@ public class LoginTest extends BaseTest {
         logger.info("======= UC-2: Test Login with Username Only =======");
         logger.info("Browser: {}", browserType);
 
-        LoginPage loginPage = new LoginPage(driver);
+        // Page Object receives adapter
+        LoginPage loginPage = new LoginPage(adapter);
 
         // GIVEN: I am on the login page
         loginPage.givenIAmOnLoginPage();
 
         // WHEN: I type credentials in username
         loginPage.whenIEnterUsername(username);
-
-        // AND: I enter password
-        //loginPage.whenIEnterPassword(password);
-
-        // AND: I clear the Password input
-        //loginPage.whenIClearPassword();
 
         // AND: I click the Login button
         loginPage.whenIClickLoginButton();
@@ -159,7 +152,8 @@ public class LoginTest extends BaseTest {
         logger.info("Browser: {}", browserType);
         logger.info("Username: {}", username);
 
-        LoginPage loginPage = new LoginPage(driver);
+        // Page Object receives adapter
+        LoginPage loginPage = new LoginPage(adapter);
 
         // GIVEN: I am on the login page
         loginPage.givenIAmOnLoginPage();
@@ -174,7 +168,7 @@ public class LoginTest extends BaseTest {
         loginPage.whenIClickLoginButton();
 
         // THEN: I should see the dashboard with title "Swag Labs"
-        DashboardPage dashboardPage = new DashboardPage(driver);
+        DashboardPage dashboardPage = new DashboardPage(adapter);
 
         String actualTitle = dashboardPage.thenGetPageTitle();
 

@@ -19,9 +19,10 @@ public class ChromeDriverFactory implements AbstractDriverFactory {
         logger.info("Creating Chrome WebDriver instance using Selenium Manager");
 
         ChromeOptions options = new ChromeOptions();
-        /*
+
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
+        /*
         options.addArguments("--remote-allow-origins=*");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
@@ -30,6 +31,7 @@ public class ChromeDriverFactory implements AbstractDriverFactory {
         options.addArguments("--allow-running-insecure-content");
         options.addArguments("--disable-features=VizDisplayCompositor");
         */
+
         // Selenium Manager will automatically download the correct chromedriver
         return new ChromeDriver(options);
     }

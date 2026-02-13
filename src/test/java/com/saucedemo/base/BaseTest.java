@@ -1,5 +1,6 @@
 package com.saucedemo.base;
 
+import com.saucedemo.adapter.WebDriverAdapter;
 import com.saucedemo.decorator.LoggingWebDriver;
 import com.saucedemo.factory.AbstractDriverFactory;
 import com.saucedemo.factory.DriverFactoryProvider;
@@ -10,27 +11,41 @@ import org.junit.jupiter.api.AfterEach;
 import org.openqa.selenium.WebDriver;
 
 /**
- * Base Test class with common test setup and teardown
+ * Base Test Class
+ *
+ * Responsibilities:
+ * - Create WebDriver using Factory pattern
+ * - Apply Decorator for logging
+ * - Create WebDriverAdapter for Page Objects
+ * - Handle teardown
  */
 public abstract class BaseTest {
 
     protected static final Logger logger = LogManager.getLogger(BaseTest.class);
-    protected WebDriver driver;
-    protected BrowserType browserType;
 
+    protected WebDriver driver;
+    protected WebDriverAdapter adapter;
+
+    /**
+     * Sets up test environment
+     * Creates: Factory -> WebDriver -> Decorator -> Adapter
+     */
     protected void setUp(BrowserType browserType) {
-        this.browserType = browserType;
         logger.info("========================================");
         logger.info("Setting up test with browser: {}", browserType);
         logger.info("========================================");
 
+        // 1. Factory creates WebDriver
         AbstractDriverFactory factory = DriverFactoryProvider.getFactory(browserType);
         WebDriver baseDriver = factory.createDriver();
 
-        // Apply Decorator Pattern for logging
+        // 2. Decorator adds logging
         this.driver = new LoggingWebDriver(baseDriver);
 
-        logger.info("WebDriver initialized successfully for: {}", browserType);
+        // 3. Adapter simplifies interface for Page Objects
+        this.adapter = new WebDriverAdapter(driver);
+
+        logger.info("Setup complete - Driver and Adapter ready");
     }
 
     @AfterEach
@@ -40,7 +55,7 @@ public abstract class BaseTest {
         logger.info("========================================");
         if (driver != null) {
             driver.quit();
-            logger.info("WebDriver closed successfully");
+            logger.info("Browser closed");
         }
     }
 }

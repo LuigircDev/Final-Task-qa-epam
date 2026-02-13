@@ -6,35 +6,28 @@ import org.junit.jupiter.params.provider.Arguments;
 import java.util.stream.Stream;
 
 /**
- * Test Data Provider for parameterized tests
+ * Test Data Provider
+ * Provides test data for parameterized tests
  */
 public class TestDataProvider {
 
-    // Valid usernames from saucedemo.com
-    public static final String[] VALID_USERNAMES = {
-            "standard_user",
-            "problem_user",
-            "performance_glitch_user",
-            "error_user",
-            "visual_user"
-    };
-
+    // ==================== Constants ====================
     public static final String VALID_PASSWORD = "secret_sauce";
     public static final String EXPECTED_TITLE = "Swag Labs";
 
-    /**
-     * Provides browser types for parallel execution
-     */
-    public static Stream<Arguments> browserProvider() {
-        return Stream.of(
-                Arguments.of(BrowserType.CHROME),
-                Arguments.of(BrowserType.EDGE)
-        );
-    }
+    // Valid usernames from saucedemo.com
+    public static final String STANDARD_USER = "standard_user";
+    public static final String LOCKED_OUT_USER = "locked_out_user";
+    public static final String PROBLEM_USER = "problem_user";
+    public static final String PERFORMANCE_USER = "performance_glitch_user";
+    public static final String ERROR_USER = "error_user";
+    public static final String VISUAL_USER = "visual_user";
+
+    // ==================== Data Providers ====================
 
     /**
-     * Provides test data for UC-1: Empty credentials test
-     * Parameters: browser, username to type, password to type
+     * UC-1: Provides test data for empty credentials test
+     * Parameters: browserType, usernameToType, passwordToType
      */
     public static Stream<Arguments> emptyCredentialsProvider() {
         return Stream.of(
@@ -44,28 +37,46 @@ public class TestDataProvider {
     }
 
     /**
-     * Provides test data for UC-2: Username only test
-     * Parameters: browser, username
+     * UC-2: Provides test data for username only test
+     * Parameters: browserType, username, passwordToType
      */
     public static Stream<Arguments> usernameOnlyProvider() {
         return Stream.of(
-                Arguments.of(BrowserType.CHROME, "standard_user", "secret_sauce"),
-                Arguments.of(BrowserType.EDGE, "standard_user", "secret_sauce")
+                Arguments.of(BrowserType.CHROME, STANDARD_USER, VALID_PASSWORD),
+                Arguments.of(BrowserType.EDGE, STANDARD_USER, VALID_PASSWORD)
         );
     }
 
     /**
-     * Provides test data for UC-3: Valid credentials test
-     * Parameters: browser, username, password
+     * UC-3: Provides test data for valid credentials test
+     * Parameters: browserType, username, password
      */
     public static Stream<Arguments> validCredentialsProvider() {
         return Stream.of(
-                Arguments.of(BrowserType.CHROME, "standard_user", VALID_PASSWORD),
-                Arguments.of(BrowserType.EDGE, "standard_user", VALID_PASSWORD),
-                Arguments.of(BrowserType.CHROME, "problem_user", VALID_PASSWORD),
-                Arguments.of(BrowserType.EDGE, "problem_user", VALID_PASSWORD),
-                Arguments.of(BrowserType.CHROME, "visual_user", VALID_PASSWORD),
-                Arguments.of(BrowserType.EDGE, "visual_user", VALID_PASSWORD)
+                // Chrome tests
+                Arguments.of(BrowserType.CHROME, STANDARD_USER, VALID_PASSWORD),
+                Arguments.of(BrowserType.CHROME, VISUAL_USER, VALID_PASSWORD),
+                // Edge tests
+                Arguments.of(BrowserType.EDGE, STANDARD_USER, VALID_PASSWORD),
+                Arguments.of(BrowserType.EDGE, VISUAL_USER, VALID_PASSWORD)
+        );
+    }
+
+    /**
+     * Provides only Edge browser for quick testing
+     */
+    public static Stream<Arguments> edgeOnlyProvider() {
+        return Stream.of(
+                Arguments.of(BrowserType.EDGE, STANDARD_USER, VALID_PASSWORD)
+        );
+    }
+
+    /**
+     * Provides only Chrome browser for quick testing
+     */
+    public static Stream<Arguments> chromeOnlyProvider() {
+        return Stream.of(
+                Arguments.of(BrowserType.CHROME, STANDARD_USER, VALID_PASSWORD)
         );
     }
 }

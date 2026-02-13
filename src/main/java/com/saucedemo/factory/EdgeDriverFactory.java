@@ -43,15 +43,17 @@ public class EdgeDriverFactory implements AbstractDriverFactory {
 
         // Configure Edge options
         EdgeOptions options = new EdgeOptions();
+
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
+        /*
         options.addArguments("--remote-allow-origins=*");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--disable-gpu");
         options.addArguments("--disable-extensions");
         options.addArguments("--disable-blink-features=AutomationControlled");
-
+        */
         try {
             return new EdgeDriver(options);
         } catch (Exception e) {
